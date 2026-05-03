@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+    <div class="glass-card">
+        
+        <div class="ribbon">🎀</div>
+
+        <h1>Analysis Result</h1>
+
+        <img src="data:image/png;base64,{{ img_data }}" class="preview-img">
+
+        <h2 class="{{ 'malignant' if prediction == 'Malignant' else 'benign' }}">
+            {{ prediction }}
+        </h2>
+
+        <p>Confidence: {{ probability }}</p>
+
+        <a href="/" class="back-btn">Try Another</a>
+
+    </div>
+
+</div>
+</body>
+</html>
